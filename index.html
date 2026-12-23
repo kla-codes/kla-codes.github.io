@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- Privacy: keeps the site out of search engines so only people with your link find it -->
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Kayla Andersen | Academic Portfolio</title>
+  <meta name="description" content="Academic portfolio, publications, and research code for Kayla Andersen." />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Newsreader (refined academic serif) & Inter (crisp sans-serif) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['Newsreader', 'Georgia', 'serif'],
+            sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+          },
+          colors: {
+            slateInk: '#2c352d',
+            sage: #38a169;       /* Brighter, lively sage/emerald green */
+            sage-dark: #2f855a;  /* Hover / active states */
+            sage-light: #e6f4ea; /* Soft tint for subtle backgrounds & highlights */
+            sage-border: #9ae6b4;
+            paper: '#fafbfa',
+            subtleBorder: '#d4ddd5',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Ensure anchored sections clear the sticky header cleanly */
+    section[id] {
+      scroll-margin-top: 5.5rem;
+    }
+
+    /* Subtle underline transition for active nav tabs */
+    .nav-link {
+      position: relative;
+      transition: color 0.2s ease;
+    }
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: -0.35rem;
+      width: 100%;
+      height: 1.5px;
+      background-color: #5f7a61;
+      transform: scaleX(0);
+      transform-origin: center;
+      transition: transform 0.25s ease;
+    }
+    .nav-link.active {
+      color: #5f7a61;
+      font-weight: 500;
+    }
+    .nav-link.active::after {
+      transform: scaleX(1);
+    }
+
+    /* Smooth reveal for BibTeX drawers */
+    .bibtex-panel {
+      display: none;
+    }
+    .bibtex-panel.open {
+      display: block;
+    }
+  </style>
+</head>
+<body class="bg-paper text-slateInk font-sans antialiased selection:bg-sageSoft selection:text-sageDark">
+
+  <!-- ================= STICKY NAVIGATION BAR ================= -->
+  <header class="sticky top-0 z-50 bg-paper/90 backdrop-blur-md border-b border-subtleBorder">
+    <div class="max-w-4xl mx-auto px-6 h-16 flex items-center justify-between">
+      <!-- Subtle brand / name link -->
+      <a href="#about" class="font-serif text-lg tracking-tight text-slateInk hover:text-sage transition-colors">
+        Kayla Andersen
+      </a>
+
+      <!-- Navigation Tabs -->
+      <nav aria-label="Primary Navigation" class="flex items-center space-x-5 sm:space-x-7 text-sm text-slate-500 overflow-x-auto py-1">
+        <a href="#about" data-section="about" class="nav-link active whitespace-nowrap hover:text-sage">About</a>
+        <a href="#research" data-section="research" class="nav-link whitespace-nowrap hover:text-sage">Research</a>
+        <a href="#publications" data-section="publications" class="nav-link whitespace-nowrap hover:text-sage">Publications</a>
+        <a href="#code" data-section="code" class="nav-link whitespace-nowrap hover:text-sage">Code</a>
+        <a href="#contact" data-section="contact" class="nav-link whitespace-nowrap hover:text-sage">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="max-w-4xl mx-auto px-6">
+
+    <!-- ================= 1. HERO / ABOUT ================= -->
+    <section id="about" class="pt-16 pb-20 sm:pt-24 sm:pb-24 border-b border-subtleBorder">
+      <div class="flex flex-col-reverse sm:flex-row sm:items-center sm:justify-between gap-10">
+        <div class="max-w-2xl">
+          <h1 class="font-serif text-4xl sm:text-5xl font-medium tracking-tight text-slateInk leading-tight mb-5">
+            Kayla Andersen
+          </h1>
+          <!-- Short 2-line academic bio (replace with your exact field & institution) -->
+          <p class="text-base sm:text-lg text-slate-600 leading-relaxed mb-8">
+            Researcher and graduate scholar focusing on computational methods, reproducible modeling, and data-driven inquiry. Currently affiliated with your department and institution.
+          </p>
+
+          <!-- Subtle academic links -->
+          <div class="flex flex-wrap items-center gap-3 text-sm">
+            <a href="assets/Kayla_Andersen_CV.pdf" target="_blank" rel="noopener noreferrer"
+               class="inline-flex items-center px-4 py-2 rounded-full bg-sage text-white hover:bg-sageDark transition-colors">
+              Curriculum Vitae (PDF)
+            </a>
+            <a href="https://github.com/kla-codes" target="_blank" rel="noopener noreferrer"
+               class="inline-flex items-center px-4 py-2 rounded-full border border-subtleBorder text-slateInk hover:border-sage hover:text-sage transition-colors">
+              GitHub (kla-codes)
+            </a>
+            <a href="https://scholar.google.com/" target="_blank" rel="noopener noreferrer"
+               class="inline-flex items-center px-4 py-2 rounded-full border border-subtleBorder text-slateInk hover:border-sage hover:text-sage transition-colors">
+              Google Scholar
+            </a>
+            <a href="https://orcid.org/" target="_blank" rel="noopener noreferrer"
+               class="inline-flex items-center px-4 py-2 rounded-full border border-subtleBorder text-slateInk hover:border-sage hover:text-sage transition-colors">
+              ORCID
+            </a>
+          </div>
+        </div>
+
+        <!-- Optional minimal portrait placeholder -->
+        <div class="shrink-0">
+          <img
+            src="https://placehold.co/320x320/f1f5f1/5f7a61?text=KA"
+            alt="Portrait of Kayla Andersen"
+            class="w-28 h-28 sm:w-36 sm:h-36 rounded-2xl object-cover border border-subtleBorder shadow-sm"
+            onerror="this.style.display='none'"
+          />
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 2. RESEARCH INTERESTS ================= -->
+    <section id="research" class="py-16 sm:py-20 border-b border-subtleBorder">
+      <div class="mb-8">
+        <h2 class="font-serif text-2xl sm:text-3xl font-medium text-slateInk">Research Interests</h2>
+        <p class="text-sm sm:text-base text-slate-500 mt-2">Core themes guiding my current projects and collaborations.</p>
+      </div>
+
+      <ul class="space-y-5 max-w-3xl">
+        <li class="flex items-start gap-4">
+          <span class="mt-2.5 h-2 w-2 rounded-full bg-sage shrink-0" aria-hidden="true"></span>
+          <p class="text-base text-slate-700 leading-relaxed">
+            <strong class="font-medium text-slateInk">Quantitative Modeling:</strong> Developing interpretable statistical and computational frameworks to analyze complex, high-dimensional datasets.
+          </p>
+        </li>
+        <li class="flex items-start gap-4">
+          <span class="mt-2.5 h-2 w-2 rounded-full bg-sage shrink-0" aria-hidden="true"></span>
+          <p class="text-base text-slate-700 leading-relaxed">
+            <strong class="font-medium text-slateInk">Reproducible Science:</strong> Building transparent analysis pipelines, well-documented research software, and open validation benchmarks.
+          </p>
+        </li>
+        <li class="flex items-start gap-4">
+          <span class="mt-2.5 h-2 w-2 rounded-full bg-sage shrink-0" aria-hidden="true"></span>
+          <p class="text-base text-slate-700 leading-relaxed">
+            <strong class="font-medium text-slateInk">Applied Computation:</strong> Translating theoretical findings into practical tools that support interdisciplinary research and real-world decision-making.
+          </p>
+        </li>
+      </ul>
+    </section>
+
+    <!-- ================= 3. PUBLICATIONS ================= -->
+    <section id="publications" class="py-16 sm:py-20 border-b border-subtleBorder">
+      <div class="mb-10 flex flex-col sm:flex-row sm:items-end sm:justify-between gap-2">
+        <div>
+          <h2 class="font-serif text-2xl sm:text-3xl font-medium text-slateInk">Publications</h2>
+          <p class="text-sm sm:text-base text-slate-500 mt-2">Peer-reviewed papers, preprints, and conference work.</p>
+        </div>
+        <span class="text-xs text-slate-400">Replace entries below with your citations</span>
+      </div>
+
+      <div class="space-y-8">
+        <!-- Publication 1 -->
+        <article class="pb-8 border-b border-subtleBorder/80">
+          <div class="flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-4">
+            <span class="text-xs font-medium text-sage tabular-nums w-12 shrink-0">2026</span>
+            <div class="flex-1">
+              <h3 class="font-serif text-lg sm:text-xl text-slateInk leading-snug">
+                Interpretable Frameworks for Robust Parameter Estimation in Sparse Data
+              </h3>
+              <p class="text-sm text-slate-600 mt-1.5">
+                <strong class="font-medium text-slateInk">Kayla Andersen</strong>, Coauthor Name, Senior Advisor
+              </p>
+              <p class="text-sm italic text-slate-500 mt-1">
+                Journal or Conference Venue (Preprint)
+              </p>
+
+              <!-- Action Pills -->
+              <div class="flex flex-wrap items-center gap-2 mt-4">
+                <a href="#" class="px-3 py-1 rounded-full text-xs font-medium border border-subtleBorder text-slateInk hover:bg-sageSoft hover:border-sage transition-colors">
+                  PDF
+                </a>
+                <a href="https://github.com/kla-codes" target="_blank" rel="noopener noreferrer"
+                   class="px-3 py-1 rounded-full text-xs font-medium border border-subtleBorder text-slateInk hover:bg-sageSoft hover:border-sage transition-colors">
+                  Code
+                </a>
+                <button type="button" onclick="toggleBibtex('bib-1')"
+                        class="px-3 py-1 rounded-full text-xs font-medium border border-subtleBorder text-sage hover:bg-sageSoft hover:border-sage transition-colors">
+                  BibTeX
+                </button>
+              </div>
+
+              <!-- Collapsible BibTeX -->
+              <div id="bib-1" class="bibtex-panel mt-4">
+                <div class="relative rounded-xl bg-sageSoft border border-subtleBorder p-4">
+                  <button type="button" onclick="copyBibtex('bib-1-code', this)"
+                          class="absolute top-3 right-3 text-xs px-2.5 py-1 rounded-md bg-white border border-subtleBorder text-sage hover:text-sageDark transition-colors">
+                    Copy
+                  </button>
+<pre id="bib-1-code" class="text-xs text-slateInk overflow-x-auto pr-16 font-mono leading-relaxed">@article{andersen2026interpretable,
+  title   = {Interpretable Frameworks for Robust Parameter Estimation in Sparse Data},
+  author  = {Andersen, Kayla and Name, Coauthor and Advisor, Senior},
+  journal = {Journal or Conference Venue},
+  year    = {2026}
+}</pre>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Publication 2 -->
+        <article class="pb-8 border-b border-subtleBorder/80">
+          <div class="flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-4">
+            <span class="text-xs font-medium text-sage tabular-nums w-12 shrink-0">2025</span>
+            <div class="flex-1">
+              <h3 class="font-serif text-lg sm:text-xl text-slateInk leading-snug">
+                Reproducible Workflows for Longitudinal Observational Studies
+              </h3>
+              <p class="text-sm text-slate-600 mt-1.5">
+                <strong class="font-medium text-slateInk">Kayla Andersen</strong>, Collaborator Name
+              </p>
+              <p class="text-sm italic text-slate-500 mt-1">
+                Proceedings of Academic Symposium
+              </p>
+
+              <!-- Action Pills -->
+              <div class="flex flex-wrap items-center gap-2 mt-4">
+                <a href="#" class="px-3 py-1 rounded-full text-xs font-medium border border-subtleBorder text-slateInk hover:bg-sageSoft hover:border-sage transition-colors">
+                  PDF
+                </a>
+                <a href="https://github.com/kla-codes" target="_blank" rel="noopener noreferrer"
+                   class="px-3 py-1 rounded-full text-xs font-medium border border-subtleBorder text-slateInk hover:bg-sageSoft hover:border-sage transition-colors">
+                  Code
+                </a>
+                <button type="button" onclick="toggleBibtex('bib-2')"
+                        class="px-3 py-1 rounded-full text-xs font-medium border border-subtleBorder text-sage hover:bg-sageSoft hover:border-sage transition-colors">
+                  BibTeX
+                </button>
+              </div>
+
+              <!-- Collapsible BibTeX -->
+              <div id="bib-2" class="bibtex-panel mt-4">
+                <div class="relative rounded-xl bg-sageSoft border border-subtleBorder p-4">
+                  <button type="button" onclick="copyBibtex('bib-2-code', this)"
+                          class="absolute top-3 right-3 text-xs px-2.5 py-1 rounded-md bg-white border border-subtleBorder text-sage hover:text-sageDark transition-colors">
+                    Copy
+                  </button>
+<pre id="bib-2-code" class="text-xs text-slateInk overflow-x-auto pr-16 font-mono leading-relaxed">@inproceedings{andersen2025reproducible,
+  title     = {Reproducible Workflows for Longitudinal Observational Studies},
+  author    = {Andersen, Kayla and Name, Collaborator},
+  booktitle = {Proceedings of Academic Symposium},
+  year      = {2025}
+}</pre>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ================= 4. CODE & PROJECTS ================= -->
+    <section id="code" class="py-16 sm:py-20 border-b border-subtleBorder">
+      <div class="mb-10 flex flex-col sm:flex-row sm:items-end sm:justify-between gap-2">
+        <div>
+          <h2 class="font-serif text-2xl sm:text-3xl font-medium text-slateInk">Code &amp; Projects</h2>
+          <p class="text-sm sm:text-base text-slate-500 mt-2">Open-source tools, packages, and companion repositories.</p>
+        </div>
+        <a href="https://github.com/kla-codes" target="_blank" rel="noopener noreferrer"
+           class="text-sm text-sage hover:underline">
+          View all on GitHub &rarr;
+        </a>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <!-- Project 1 -->
+        <article class="flex flex-col justify-between p-6 rounded-2xl bg-white border border-subtleBorder hover:border-sage/60 transition-colors">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <h3 class="font-serif text-lg text-slateInk">project-alpha</h3>
+              <span class="text-xs px-2.5 py-0.5 rounded-full bg-sageSoft text-sageDark">Python</span>
+            </div>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              Lightweight package for preprocessing, validating, and visualizing structured research datasets.
+            </p>
+          </div>
+          <a href="https://github.com/kla-codes" target="_blank" rel="noopener noreferrer"
+             class="inline-flex items-center text-xs font-medium text-sage hover:underline mt-5">
+            Repository &rarr;
+          </a>
+        </article>
+
+        <!-- Project 2 -->
+        <article class="flex flex-col justify-between p-6 rounded-2xl bg-white border border-subtleBorder hover:border-sage/60 transition-colors">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <h3 class="font-serif text-lg text-slateInk">repro-template</h3>
+              <span class="text-xs px-2.5 py-0.5 rounded-full bg-sageSoft text-sageDark">R / Quarto</span>
+            </div>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              Minimal reproducible manuscript and analysis template designed for collaborative academic projects.
+            </p>
+          </div>
+          <a href="https://github.com/kla-codes" target="_blank" rel="noopener noreferrer"
+             class="inline-flex items-center text-xs font-medium text-sage hover:underline mt-5">
+            Repository &rarr;
+          </a>
+        </article>
+
+        <!-- Project 3 -->
+        <article class="flex flex-col justify-between p-6 rounded-2xl bg-white border border-subtleBorder hover:border-sage/60 transition-colors">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <h3 class="font-serif text-lg text-slateInk">sim-benchmarks</h3>
+              <span class="text-xs px-2.5 py-0.5 rounded-full bg-sageSoft text-sageDark">Julia</span>
+            </div>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              Simulation suite comparing convergence and sensitivity across common estimation strategies.
+            </p>
+          </div>
+          <a href="https://github.com/kla-codes" target="_blank" rel="noopener noreferrer"
+             class="inline-flex items-center text-xs font-medium text-sage hover:underline mt-5">
+            Repository &rarr;
+          </a>
+        </article>
+      </div>
+    </section>
+
+    <!-- ================= 5. CONTACT & CV ================= -->
+    <section id="contact" class="py-16 sm:py-20">
+      <div class="rounded-2xl bg-sageSoft/60 border border-subtleBorder p-8 sm:p-10">
+        <h2 class="font-serif text-2xl sm:text-3xl font-medium text-slateInk mb-3">Contact</h2>
+        <p class="text-sm sm:text-base text-slate-600 max-w-xl leading-relaxed mb-6">
+          I welcome inquiries regarding research collaborations, academic correspondence, and professional opportunities.
+        </p>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 text-sm">
+          <div>
+            <p class="text-xs uppercase tracking-wider text-slate-500 mb-1">Email</p>
+            <a href="mailto:your-email@university.edu" class="text-sage hover:text-sageDark hover:underline font-medium">
+              your-email@university.edu
+            </a>
+          </div>
+          <div>
+            <p class="text-xs uppercase tracking-wider text-slate-500 mb-1">Affiliation</p>
+            <p class="text-slateInk">Department Name, University / Institution</p>
+          </div>
+          <div>
+            <p class="text-xs uppercase tracking-wider text-slate-500 mb-1">Curriculum Vitae</p>
+            <a href="assets/Kayla_Andersen_CV.pdf" target="_blank" rel="noopener noreferrer" class="text-sage hover:text-sageDark hover:underline font-medium">
+              Download CV (PDF)
+            </a>
+          </div>
+          <div>
+            <p class="text-xs uppercase tracking-wider text-slate-500 mb-1">Code</p>
+            <a href="https://github.com/kla-codes" target="_blank" rel="noopener noreferrer" class="text-sage hover:text-sageDark hover:underline font-medium">
+              github.com/kla-codes
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ================= SUBTLE FOOTER ================= -->
+  <footer class="border-t border-subtleBorder py-10 mt-4">
+    <div class="max-w-4xl mx-auto px-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-400">
+      <p>&copy; <span id="year"></span> Kayla Andersen. Hosted on GitHub Pages.</p>
+      <p>Direct-link portfolio &middot; Search indexing disabled</p>
+    </div>
+  </footer>
+
+  <!-- ================= VANILLA JS: ACTIVE NAV HIGHLIGHT & BIBTEX ================= -->
+  <script>
+    // Set current year automatically
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Toggle collapsible BibTeX panels
+    function toggleBibtex(id) {
+      const panel = document.getElementById(id);
+      if (panel) {
+        panel.classList.toggle('open');
+      }
+    }
+
+    // Copy BibTeX text using execCommand for broad browser/iframe compatibility
+    function copyBibtex(codeId, btn) {
+      const codeEl = document.getElementById(codeId);
+      if (!codeEl) return;
+
+      const textArea = document.createElement('textarea');
+      textArea.value = codeEl.textContent;
+      textArea.style.position = 'fixed';
+      textArea.style.opacity = '0';
+      document.body.appendChild(textArea);
+      textArea.select();
+
+      try {
+        document.execCommand('copy');
+        const original = btn.textContent;
+        btn.textContent = 'Copied';
+        setTimeout(() => { btn.textContent = original; }, 1600);
+      } catch (err) {
+        btn.textContent = 'Error';
+      } finally {
+        document.body.removeChild(textArea);
+      }
+    }
+
+    // Highlight active navigation tab as the user scrolls
+    (function initScrollSpy() {
+      const sections = document.querySelectorAll('main section[id]');
+      const navLinks = document.querySelectorAll('.nav-link');
+
+      const observerOptions = {
+        root: null,
+        rootMargin: '-25% 0px -60% 0px',
+        threshold: 0
+      };
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            const id = entry.target.getAttribute('id');
+            navLinks.forEach((link) => {
+              link.classList.toggle('active', link.getAttribute('data-section') === id);
+            });
+          }
+        });
+      }, observerOptions);
+
+      sections.forEach((sec) => observer.observe(sec));
+    })();
+  </script>
+</body>
+</html>

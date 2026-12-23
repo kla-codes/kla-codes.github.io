@@ -1,463 +1,668 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <!-- Privacy: keeps the site out of search engines so only people with your link find it -->
+  <!-- Privacy: keeps site off Google/Bing search results; only people with the direct link find it -->
   <meta name="robots" content="noindex, nofollow" />
-  <title>Kayla Andersen | Academic Portfolio</title>
-  <meta name="description" content="Academic portfolio, publications, and research code for Kayla Andersen." />
+  <title>Kayla Andersen — Autonomous Water Systems</title>
 
-  <!-- Tailwind CSS -->
-  <script src="https://cdn.tailwindcss.com"></script>
-
-  <!-- Google Fonts: Newsreader (refined academic serif) & Inter (crisp sans-serif) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet" />
-
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            serif: ['Newsreader', 'Georgia', 'serif'],
-            sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
-          },
-          colors: {
-            slateInk: '#2c352d',
-            sage: #38a169;       /* Brighter, lively sage/emerald green */
-            sage-dark: #2f855a;  /* Hover / active states */
-            sage-light: #e6f4ea; /* Soft tint for subtle backgrounds & highlights */
-            sage-border: #9ae6b4;
-            paper: '#fafbfa',
-            subtleBorder: '#d4ddd5',
-          }
-        }
-      }
-    };
-  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Lora:ital,wght@0,500;0,600;1,400&display=swap" rel="stylesheet" />
 
   <style>
-    /* Ensure anchored sections clear the sticky header cleanly */
-    section[id] {
-      scroll-margin-top: 5.5rem;
+    /* ================================
+       COLOR PALETTE (LIGHT & DARK MODE)
+       ================================ */
+    :root {
+      /* Richer Sage Green Highlights */
+      --green-primary: #3b7a57;
+      --green-bright: #4f9a6f;
+      --green-dark: #28573d;
+      --green-soft: #e3f0e8;
+      --green-tint: #f1f7f3;
+      --green-border: #b3d4be;
+
+      /* Light Mode Surfaces */
+      --bg: #f8fbf9;
+      --surface: #ffffff;
+      --nav-bg: rgba(248, 251, 249, 0.9);
+      --text: #1c2420;
+      --text-muted: #4b5d53;
+      --border: #d5e2da;
+      --shadow: 0 8px 24px rgba(40, 87, 61, 0.08);
     }
 
-    /* Subtle underline transition for active nav tabs */
-    .nav-link {
-      position: relative;
+    [data-theme="dark"] {
+      /* Dark Mode Green Accents */
+      --green-primary: #6cb88a;
+      --green-bright: #86cca1;
+      --green-dark: #9ed9b5;
+      --green-soft: #1c3326;
+      --green-tint: #15241c;
+      --green-border: #2f543e;
+
+      /* Dark Mode Surfaces */
+      --bg: #0f1713;
+      --surface: #16211b;
+      --nav-bg: rgba(15, 23, 19, 0.9);
+      --text: #e6efe9;
+      --text-muted: #9eb3a6;
+      --border: #26382e;
+      --shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 76px;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.68;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    a {
+      color: var(--green-primary);
+      text-decoration: none;
+      font-weight: 500;
       transition: color 0.2s ease;
     }
-    .nav-link::after {
-      content: '';
-      position: absolute;
-      left: 0;
-      bottom: -0.35rem;
-      width: 100%;
-      height: 1.5px;
-      background-color: #5f7a61;
-      transform: scaleX(0);
-      transform-origin: center;
-      transition: transform 0.25s ease;
-    }
-    .nav-link.active {
-      color: #5f7a61;
-      font-weight: 500;
-    }
-    .nav-link.active::after {
-      transform: scaleX(1);
+
+    a:hover {
+      color: var(--green-dark);
+      text-decoration: underline;
     }
 
-    /* Smooth reveal for BibTeX drawers */
-    .bibtex-panel {
-      display: none;
+    /* ================================
+       STICKY NAVIGATION BAR
+       ================================ */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--nav-bg);
+      backdrop-filter: blur(10px);
+      border-bottom: 2px solid var(--green-border);
     }
-    .bibtex-panel.open {
+
+    .nav-container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 0.85rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .brand {
+      font-family: 'Lora', serif;
+      font-weight: 600;
+      font-size: 1.15rem;
+      color: var(--green-dark);
+      white-space: nowrap;
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem 1.15rem;
+    }
+
+    nav a {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      padding: 0.25rem 0;
+      border-bottom: 2px solid transparent;
+      text-decoration: none;
+    }
+
+    nav a:hover,
+    nav a.active {
+      color: var(--green-primary);
+      border-bottom-color: var(--green-primary);
+      text-decoration: none;
+    }
+
+    .theme-toggle {
+      background: var(--green-soft);
+      color: var(--green-dark);
+      border: 1px solid var(--green-border);
+      border-radius: 999px;
+      padding: 0.35rem 0.75rem;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.2s ease;
+    }
+
+    .theme-toggle:hover {
+      background: var(--green-primary);
+      color: #ffffff;
+    }
+
+    /* ================================
+       MAIN LAYOUT & SECTIONS
+       ================================ */
+    main {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 2.75rem 1.5rem 4.5rem;
+    }
+
+    section {
+      padding: 2.75rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    section:last-of-type {
+      border-bottom: none;
+    }
+
+    h1 {
+      font-family: 'Lora', serif;
+      font-size: 2.4rem;
+      line-height: 1.2;
+      color: var(--text);
+      margin-bottom: 0.4rem;
+    }
+
+    h2 {
+      font-family: 'Lora', serif;
+      font-size: 1.55rem;
+      color: var(--green-dark);
+      margin-bottom: 1.1rem;
+      padding-left: 0.75rem;
+      border-left: 4px solid var(--green-primary);
+    }
+
+    h3 {
+      font-size: 1.05rem;
+      color: var(--text);
+      margin-bottom: 0.25rem;
+    }
+
+    p {
+      color: var(--text-muted);
+      margin-bottom: 0.9rem;
+    }
+
+    /* ================================
+       HERO / ABOUT
+       ================================ */
+    .hero {
+      display: grid;
+      grid-template-columns: 1fr 220px;
+      gap: 2.25rem;
+      align-items: center;
+      padding-top: 1rem;
+    }
+
+    .hero-subtitle {
+      font-size: 1.05rem;
+      color: var(--green-primary);
+      font-weight: 600;
+      margin-bottom: 1rem;
+    }
+
+    .hero-bio {
+      font-size: 1.02rem;
+      color: var(--text);
+      margin-bottom: 1.25rem;
+    }
+
+    .link-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+    }
+
+    .pill {
+      display: inline-block;
+      padding: 0.45rem 0.9rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      background: var(--green-soft);
+      color: var(--green-dark);
+      border: 1px solid var(--green-border);
+      transition: all 0.2s ease;
+    }
+
+    .pill:hover {
+      background: var(--green-primary);
+      color: #ffffff;
+      text-decoration: none;
+    }
+
+    .pill.primary {
+      background: var(--green-primary);
+      color: #ffffff;
+      border-color: var(--green-primary);
+    }
+
+    .pill.primary:hover {
+      background: var(--green-dark);
+      border-color: var(--green-dark);
+    }
+
+    .headshot-wrap {
+      width: 220px;
+      height: 220px;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 4px solid var(--green-primary);
+      box-shadow: var(--shadow);
+      background: var(--green-soft);
+    }
+
+    .headshot-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+    }
+
+    /* ================================
+       BULLET LISTS & CARDS
+       ================================ */
+    .styled-list {
+      list-style: none;
+      padding-left: 0;
+    }
+
+    .styled-list li {
+      position: relative;
+      padding-left: 1.35rem;
+      margin-bottom: 0.6rem;
+      color: var(--text);
+    }
+
+    .styled-list li::before {
+      content: "•";
+      position: absolute;
+      left: 0;
+      color: var(--green-primary);
+      font-weight: bold;
+      font-size: 1.2rem;
+      line-height: 1.3;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--green-primary);
+      border-radius: 10px;
+      padding: 1.25rem 1.4rem;
+      margin-bottom: 1.15rem;
+      box-shadow: var(--shadow);
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 0.18rem 0.55rem;
+      border-radius: 4px;
+      background: var(--green-soft);
+      color: var(--green-dark);
+      margin-bottom: 0.5rem;
+    }
+
+    .meta {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin-bottom: 0.5rem;
+    }
+
+    /* BibTeX Toggle */
+    .btn-small {
+      background: var(--green-tint);
+      color: var(--green-dark);
+      border: 1px solid var(--green-border);
+      border-radius: 6px;
+      padding: 0.28rem 0.65rem;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      margin-right: 0.5rem;
+      margin-top: 0.35rem;
+    }
+
+    .btn-small:hover {
+      background: var(--green-primary);
+      color: #ffffff;
+    }
+
+    pre.bibtex {
+      display: none;
+      margin-top: 0.75rem;
+      padding: 0.9rem;
+      background: var(--green-tint);
+      border: 1px solid var(--green-border);
+      border-radius: 6px;
+      font-size: 0.8rem;
+      color: var(--text);
+      overflow-x: auto;
+      white-space: pre-wrap;
+    }
+
+    /* Fieldwork Bonus Image */
+    .fieldwork-card {
+      margin-top: 1.5rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+
+    .fieldwork-card img {
+      width: 100%;
+      max-height: 440px;
+      object-fit: cover;
       display: block;
+    }
+
+    .fieldwork-caption {
+      padding: 0.85rem 1.2rem;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      background: var(--green-tint);
+      border-top: 1px solid var(--border);
+    }
+
+    /* Two-column compact grid for Experience/Awards */
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.25rem;
+    }
+
+    .sub-heading {
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--green-dark);
+      margin-bottom: 0.65rem;
+    }
+
+    footer {
+      text-align: center;
+      padding: 2rem 1rem 3rem;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      border-top: 1px solid var(--border);
+    }
+
+    /* Mobile Responsive */
+    @media (max-width: 720px) {
+      .hero {
+        grid-template-columns: 1fr;
+        text-align: left;
+      }
+      .headshot-wrap {
+        width: 165px;
+        height: 165px;
+        order: -1;
+      }
+      .two-col {
+        grid-template-columns: 1fr;
+      }
+      .nav-container {
+        flex-direction: column;
+        align-items: flex-start;
+      }
     }
   </style>
 </head>
-<body class="bg-paper text-slateInk font-sans antialiased selection:bg-sageSoft selection:text-sageDark">
+<body>
 
-  <!-- ================= STICKY NAVIGATION BAR ================= -->
-  <header class="sticky top-0 z-50 bg-paper/90 backdrop-blur-md border-b border-subtleBorder">
-    <div class="max-w-4xl mx-auto px-6 h-16 flex items-center justify-between">
-      <!-- Subtle brand / name link -->
-      <a href="#about" class="font-serif text-lg tracking-tight text-slateInk hover:text-sage transition-colors">
-        Kayla Andersen
-      </a>
-
-      <!-- Navigation Tabs -->
-      <nav aria-label="Primary Navigation" class="flex items-center space-x-5 sm:space-x-7 text-sm text-slate-500 overflow-x-auto py-1">
-        <a href="#about" data-section="about" class="nav-link active whitespace-nowrap hover:text-sage">About</a>
-        <a href="#research" data-section="research" class="nav-link whitespace-nowrap hover:text-sage">Research</a>
-        <a href="#publications" data-section="publications" class="nav-link whitespace-nowrap hover:text-sage">Publications</a>
-        <a href="#code" data-section="code" class="nav-link whitespace-nowrap hover:text-sage">Code</a>
-        <a href="#contact" data-section="contact" class="nav-link whitespace-nowrap hover:text-sage">Contact</a>
-      </nav>
+  <!-- STICKY NAVIGATION -->
+  <header>
+    <div class="nav-container">
+      <div class="brand">Kayla Andersen</div>
+      <div class="nav-right">
+        <nav aria-label="Section navigation">
+          <a href="#about">About</a>
+          <a href="#research">Research</a>
+          <a href="#publications">Publications</a>
+          <a href="#conferences">Conferences</a>
+          <a href="#outreach">CV &amp; Outreach</a>
+          <a href="#contact">Contact</a>
+        </nav>
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle dark mode">
+          🌙 Dark
+        </button>
+      </div>
     </div>
   </header>
 
-  <main class="max-w-4xl mx-auto px-6">
+  <main>
 
-    <!-- ================= 1. HERO / ABOUT ================= -->
-    <section id="about" class="pt-16 pb-20 sm:pt-24 sm:pb-24 border-b border-subtleBorder">
-      <div class="flex flex-col-reverse sm:flex-row sm:items-center sm:justify-between gap-10">
-        <div class="max-w-2xl">
-          <h1 class="font-serif text-4xl sm:text-5xl font-medium tracking-tight text-slateInk leading-tight mb-5">
-            Kayla Andersen
-          </h1>
-          <!-- Short 2-line academic bio (replace with your exact field & institution) -->
-          <p class="text-base sm:text-lg text-slate-600 leading-relaxed mb-8">
-            Researcher and graduate scholar focusing on computational methods, reproducible modeling, and data-driven inquiry. Currently affiliated with your department and institution.
-          </p>
-
-          <!-- Subtle academic links -->
-          <div class="flex flex-wrap items-center gap-3 text-sm">
-            <a href="assets/Kayla_Andersen_CV.pdf" target="_blank" rel="noopener noreferrer"
-               class="inline-flex items-center px-4 py-2 rounded-full bg-sage text-white hover:bg-sageDark transition-colors">
-              Curriculum Vitae (PDF)
-            </a>
-            <a href="https://github.com/kla-codes" target="_blank" rel="noopener noreferrer"
-               class="inline-flex items-center px-4 py-2 rounded-full border border-subtleBorder text-slateInk hover:border-sage hover:text-sage transition-colors">
-              GitHub (kla-codes)
-            </a>
-            <a href="https://scholar.google.com/" target="_blank" rel="noopener noreferrer"
-               class="inline-flex items-center px-4 py-2 rounded-full border border-subtleBorder text-slateInk hover:border-sage hover:text-sage transition-colors">
-              Google Scholar
-            </a>
-            <a href="https://orcid.org/" target="_blank" rel="noopener noreferrer"
-               class="inline-flex items-center px-4 py-2 rounded-full border border-subtleBorder text-slateInk hover:border-sage hover:text-sage transition-colors">
-              ORCID
-            </a>
-          </div>
+    <!-- ABOUT -->
+    <section id="about" class="hero">
+      <div>
+        <h1>Kayla L. Andersen</h1>
+        <div class="hero-subtitle">Ph.D. Candidate, Civil Engineering · University of Michigan · Digital Water Lab</div>
+        <p class="hero-bio">
+          Hello! I am currently researching autonomous water systems to manage flooding and improve water quality through community-driven advanced tech solutions, working at the University of Michigan Civil Engineering Department. My other interests are youth involvement in engineering, sustainability efforts, and volunteerism. Thanks for visiting my page!
+        </p>
+        <div class="link-pills">
+          <a class="pill primary" href="mailto:kaylaand@umich.edu">Email</a>
+          <a class="pill" href="https://scholar.google.com/citations?user=9wNsaasAAAAJ&hl=en&oi=ao" target="_blank" rel="noopener">Google Scholar</a>
+          <a class="pill" href="https://www.linkedin.com/in/kayla-andersen-6592691b8/" target="_blank" rel="noopener">LinkedIn</a>
+          <a class="pill" href="https://github.com/kLabUM" target="_blank" rel="noopener">Lab GitHub (kLabUM)</a>
+          <a class="pill" href="https://www.digitalwaterlab.org" target="_blank" rel="noopener">Digital Water Lab</a>
         </div>
+      </div>
 
-        <!-- Optional minimal portrait placeholder -->
-        <div class="shrink-0">
-          <img
-            src="https://placehold.co/320x320/f1f5f1/5f7a61?text=KA"
-            alt="Portrait of Kayla Andersen"
-            class="w-28 h-28 sm:w-36 sm:h-36 rounded-2xl object-cover border border-subtleBorder shadow-sm"
-            onerror="this.style.display='none'"
-          />
-        </div>
+      <div class="headshot-wrap">
+        <img src="assets/Kayla_Andersen_CEE_Headshot.jpg" alt="Portrait of Kayla Andersen" />
       </div>
     </section>
 
-    <!-- ================= 2. RESEARCH INTERESTS ================= -->
-    <section id="research" class="py-16 sm:py-20 border-b border-subtleBorder">
-      <div class="mb-8">
-        <h2 class="font-serif text-2xl sm:text-3xl font-medium text-slateInk">Research Interests</h2>
-        <p class="text-sm sm:text-base text-slate-500 mt-2">Core themes guiding my current projects and collaborations.</p>
-      </div>
+    <!-- RESEARCH INTERESTS & FIELDWORK -->
+    <section id="research">
+      <h2>Research Interests</h2>
+      <p>
+        At the <a href="https://www.digitalwaterlab.org" target="_blank" rel="noopener">Digital Water Lab</a> (University of Michigan Department of Civil and Environmental Engineering), my work focuses on:
+      </p>
+      <ul class="styled-list">
+        <li>Autonomous and agent-native water systems for real-time flood mitigation and water quality management</li>
+        <li>Watershed-scale sensor networks, IoT deployment, and field monitoring instrumentation</li>
+        <li>Data-driven modeling, AI/ML, and ecological threshold detection for human-impacted water systems</li>
+        <li>Community-driven engineering, sustainability initiatives, and youth STEM outreach</li>
+      </ul>
 
-      <ul class="space-y-5 max-w-3xl">
-        <li class="flex items-start gap-4">
-          <span class="mt-2.5 h-2 w-2 rounded-full bg-sage shrink-0" aria-hidden="true"></span>
-          <p class="text-base text-slate-700 leading-relaxed">
-            <strong class="font-medium text-slateInk">Quantitative Modeling:</strong> Developing interpretable statistical and computational frameworks to analyze complex, high-dimensional datasets.
-          </p>
-        </li>
-        <li class="flex items-start gap-4">
-          <span class="mt-2.5 h-2 w-2 rounded-full bg-sage shrink-0" aria-hidden="true"></span>
-          <p class="text-base text-slate-700 leading-relaxed">
-            <strong class="font-medium text-slateInk">Reproducible Science:</strong> Building transparent analysis pipelines, well-documented research software, and open validation benchmarks.
-          </p>
-        </li>
-        <li class="flex items-start gap-4">
-          <span class="mt-2.5 h-2 w-2 rounded-full bg-sage shrink-0" aria-hidden="true"></span>
-          <p class="text-base text-slate-700 leading-relaxed">
-            <strong class="font-medium text-slateInk">Applied Computation:</strong> Translating theoretical findings into practical tools that support interdisciplinary research and real-world decision-making.
-          </p>
-        </li>
+      <figure class="fieldwork-card">
+        <img src="assets/riverSontekPic.jpg" alt="Kayla Andersen conducting river fieldwork with SonTek equipment" />
+        <figcaption class="fieldwork-caption">
+          Fieldwork management &amp; hydrologic sensor deployment with the Digital Water Lab.
+        </figcaption>
+      </figure>
+    </section>
+
+    <!-- PUBLICATIONS -->
+    <section id="publications">
+      <h2>Publications</h2>
+
+      <article class="card">
+        <span class="badge">Published · Oct 2026</span>
+        <h3>Toward Agent-Native Water Systems: A Case Study of the Digital Transformation of a 2,300-square-kilometer Watershed, its Sensors, Dams, and the People Who Control Them</h3>
+        <p class="meta">
+          Branko Kerkez, Thomas Watteyne, Meagan M. Tobias, <strong>Kayla L. Andersen</strong>, Janell Prater.<br />
+          <em>DXConf 2026 — ACM Conference on Digital Transformation</em>, ACM, Ann Arbor, MI, USA.
+        </p>
+        <p class="meta">
+          DOI: <a href="https://doi.org/10.1145/3847238.3849040" target="_blank" rel="noopener">10.1145/3847238.3849040</a> · HAL: <code>hal-05759922</code>
+        </p>
+        <button class="btn-small" type="button" onclick="toggleBibtex('bib1')">BibTeX</button>
+        <pre id="bib1" class="bibtex">@inproceedings{kerkez2026agentnative,
+  title     = {Toward Agent-Native Water Systems: A Case Study of the Digital Transformation of a 2,300-square-kilometer Watershed, its Sensors, Dams, and the People Who Control Them},
+  author    = {Kerkez, Branko and Watteyne, Thomas and Tobias, Meagan M. and Andersen, Kayla L. and Prater, Janell},
+  booktitle = {DXConf 2026 - ACM Conference on Digital Transformation},
+  year      = {2026},
+  month     = oct,
+  address   = {Ann Arbor, MI, USA},
+  publisher = {ACM},
+  doi       = {10.1145/3847238.3849040},
+  note      = {hal-05759922}
+}</pre>
+      </article>
+
+      <article class="card">
+        <span class="badge">Under Review</span>
+        <h3>Ecology Thresholds &amp; Data-Driven Methods for Human-Impacted Water Systems</h3>
+        <p class="meta">
+          Submitted to <em>AI/ML and Data-Driven Methods for Monitoring, Modelling and Decision Support in Human-Impacted Water Systems</em> (<em>Journal of Hydroinformatics</em>, <em>AQUA</em>, <em>Water Science &amp; Technology</em>, and <em>Water Supply</em>). Preprint not yet publicly posted.
+        </p>
+        <a class="btn-small" style="display:inline-block;text-decoration:none;" href="https://github.com/kLabUM/ecologyThresholds_gp" target="_blank" rel="noopener">View Code on GitHub ↗</a>
+      </article>
+    </section>
+
+    <!-- CONFERENCES & PRESENTATIONS -->
+    <section id="conferences">
+      <h2>Conferences &amp; Presentations</h2>
+      <ul class="styled-list">
+        <li><strong>Presenter</strong> — <em>DXConf 2026: ACM Conference on Digital Transformation</em>, Ann Arbor, MI, USA (Oct 2026)</li>
+        <li><strong>Presenter</strong> — <em>International Hydroinformatics Conference</em>, Zaragoza, Spain (2026)</li>
+        <li><strong>Workshop Attendee</strong> — <em>COMPASS: Conference for Sustainable and Smart Cities</em>, Toronto, Canada (2025)</li>
+        <li><strong>Poster Presentation</strong> — <em>American Physical Society, Division of Plasma Physics Annual Conference</em>: "Using a 64Cu Source to Test Short-Lived Isotope Counting System," Pittsburgh, PA (Nov 2021)</li>
+        <li><strong>Poster Presentation</strong> — <em>Omega Laser Facility User Group Workshop</em>, University of Rochester Laboratory for Laser Energetics (Apr 2022)</li>
+        <li><strong>Colloquium Presentation</strong> — SUNY Geneseo Dept. of Physics &amp; Astronomy: "The Analysis of Core Losses in Inductors Under Pulse-Width Modulation" (Sep 2022)</li>
+        <li><strong>Presentations &amp; Posters</strong> — SUNY Geneseo G.R.E.A.T. Day: Solar Air Collector Ambassadorship Grant Project &amp; Campus-Wide Organic Waste Management Program (Apr 2022, Apr 2023)</li>
       </ul>
     </section>
 
-    <!-- ================= 3. PUBLICATIONS ================= -->
-    <section id="publications" class="py-16 sm:py-20 border-b border-subtleBorder">
-      <div class="mb-10 flex flex-col sm:flex-row sm:items-end sm:justify-between gap-2">
-        <div>
-          <h2 class="font-serif text-2xl sm:text-3xl font-medium text-slateInk">Publications</h2>
-          <p class="text-sm sm:text-base text-slate-500 mt-2">Peer-reviewed papers, preprints, and conference work.</p>
+    <!-- CV HIGHLIGHTS, AWARDS & OUTREACH -->
+    <section id="outreach">
+      <h2>Education, Awards &amp; Outreach</h2>
+
+      <div class="card">
+        <h3>Education</h3>
+        <ul class="styled-list" style="margin-top:0.5rem;">
+          <li><strong>Ph.D. in Civil Engineering</strong> — University of Michigan, Ann Arbor, MI (In Progress)</li>
+          <li><strong>B.S. in Applied Physics &amp; B.A. in Sustainability Studies</strong> (Minor in Mathematics, <em>Magna Cum Laude</em>) — SUNY Geneseo (May 2024)</li>
+        </ul>
+      </div>
+
+      <div class="two-col">
+        <div class="card" style="margin-bottom:0;">
+          <div class="sub-heading">Selected Honors &amp; Awards</div>
+          <ul class="styled-list">
+            <li>Udall Undergraduate Scholarship — Honorable Mention (2023)</li>
+            <li>NSF REU Scholarship — NYU at IIT-Mandi, India (2023)</li>
+            <li>DAAD STIBET Scholarship — Reutlingen University, Germany (2022)</li>
+            <li>SUNY Geneseo Presidential Scholar &amp; Dean Scholar (2020–2024)</li>
+            <li>John W. Padalino Physics/Engineering Research Award &amp; Susan K. Walker Memorial Award (2023)</li>
+          </ul>
         </div>
-        <span class="text-xs text-slate-400">Replace entries below with your citations</span>
-      </div>
 
-      <div class="space-y-8">
-        <!-- Publication 1 -->
-        <article class="pb-8 border-b border-subtleBorder/80">
-          <div class="flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-4">
-            <span class="text-xs font-medium text-sage tabular-nums w-12 shrink-0">2026</span>
-            <div class="flex-1">
-              <h3 class="font-serif text-lg sm:text-xl text-slateInk leading-snug">
-                Interpretable Frameworks for Robust Parameter Estimation in Sparse Data
-              </h3>
-              <p class="text-sm text-slate-600 mt-1.5">
-                <strong class="font-medium text-slateInk">Kayla Andersen</strong>, Coauthor Name, Senior Advisor
-              </p>
-              <p class="text-sm italic text-slate-500 mt-1">
-                Journal or Conference Venue (Preprint)
-              </p>
-
-              <!-- Action Pills -->
-              <div class="flex flex-wrap items-center gap-2 mt-4">
-                <a href="#" class="px-3 py-1 rounded-full text-xs font-medium border border-subtleBorder text-slateInk hover:bg-sageSoft hover:border-sage transition-colors">
-                  PDF
-                </a>
-                <a href="https://github.com/kla-codes" target="_blank" rel="noopener noreferrer"
-                   class="px-3 py-1 rounded-full text-xs font-medium border border-subtleBorder text-slateInk hover:bg-sageSoft hover:border-sage transition-colors">
-                  Code
-                </a>
-                <button type="button" onclick="toggleBibtex('bib-1')"
-                        class="px-3 py-1 rounded-full text-xs font-medium border border-subtleBorder text-sage hover:bg-sageSoft hover:border-sage transition-colors">
-                  BibTeX
-                </button>
-              </div>
-
-              <!-- Collapsible BibTeX -->
-              <div id="bib-1" class="bibtex-panel mt-4">
-                <div class="relative rounded-xl bg-sageSoft border border-subtleBorder p-4">
-                  <button type="button" onclick="copyBibtex('bib-1-code', this)"
-                          class="absolute top-3 right-3 text-xs px-2.5 py-1 rounded-md bg-white border border-subtleBorder text-sage hover:text-sageDark transition-colors">
-                    Copy
-                  </button>
-<pre id="bib-1-code" class="text-xs text-slateInk overflow-x-auto pr-16 font-mono leading-relaxed">@article{andersen2026interpretable,
-  title   = {Interpretable Frameworks for Robust Parameter Estimation in Sparse Data},
-  author  = {Andersen, Kayla and Name, Coauthor and Advisor, Senior},
-  journal = {Journal or Conference Venue},
-  year    = {2026}
-}</pre>
-                </div>
-              </div>
-            </div>
-          </div>
-        </article>
-
-        <!-- Publication 2 -->
-        <article class="pb-8 border-b border-subtleBorder/80">
-          <div class="flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-4">
-            <span class="text-xs font-medium text-sage tabular-nums w-12 shrink-0">2025</span>
-            <div class="flex-1">
-              <h3 class="font-serif text-lg sm:text-xl text-slateInk leading-snug">
-                Reproducible Workflows for Longitudinal Observational Studies
-              </h3>
-              <p class="text-sm text-slate-600 mt-1.5">
-                <strong class="font-medium text-slateInk">Kayla Andersen</strong>, Collaborator Name
-              </p>
-              <p class="text-sm italic text-slate-500 mt-1">
-                Proceedings of Academic Symposium
-              </p>
-
-              <!-- Action Pills -->
-              <div class="flex flex-wrap items-center gap-2 mt-4">
-                <a href="#" class="px-3 py-1 rounded-full text-xs font-medium border border-subtleBorder text-slateInk hover:bg-sageSoft hover:border-sage transition-colors">
-                  PDF
-                </a>
-                <a href="https://github.com/kla-codes" target="_blank" rel="noopener noreferrer"
-                   class="px-3 py-1 rounded-full text-xs font-medium border border-subtleBorder text-slateInk hover:bg-sageSoft hover:border-sage transition-colors">
-                  Code
-                </a>
-                <button type="button" onclick="toggleBibtex('bib-2')"
-                        class="px-3 py-1 rounded-full text-xs font-medium border border-subtleBorder text-sage hover:bg-sageSoft hover:border-sage transition-colors">
-                  BibTeX
-                </button>
-              </div>
-
-              <!-- Collapsible BibTeX -->
-              <div id="bib-2" class="bibtex-panel mt-4">
-                <div class="relative rounded-xl bg-sageSoft border border-subtleBorder p-4">
-                  <button type="button" onclick="copyBibtex('bib-2-code', this)"
-                          class="absolute top-3 right-3 text-xs px-2.5 py-1 rounded-md bg-white border border-subtleBorder text-sage hover:text-sageDark transition-colors">
-                    Copy
-                  </button>
-<pre id="bib-2-code" class="text-xs text-slateInk overflow-x-auto pr-16 font-mono leading-relaxed">@inproceedings{andersen2025reproducible,
-  title     = {Reproducible Workflows for Longitudinal Observational Studies},
-  author    = {Andersen, Kayla and Name, Collaborator},
-  booktitle = {Proceedings of Academic Symposium},
-  year      = {2025}
-}</pre>
-                </div>
-              </div>
-            </div>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <!-- ================= 4. CODE & PROJECTS ================= -->
-    <section id="code" class="py-16 sm:py-20 border-b border-subtleBorder">
-      <div class="mb-10 flex flex-col sm:flex-row sm:items-end sm:justify-between gap-2">
-        <div>
-          <h2 class="font-serif text-2xl sm:text-3xl font-medium text-slateInk">Code &amp; Projects</h2>
-          <p class="text-sm sm:text-base text-slate-500 mt-2">Open-source tools, packages, and companion repositories.</p>
+        <div class="card" style="margin-bottom:0;">
+          <div class="sub-heading">Leadership &amp; Volunteerism</div>
+          <ul class="styled-list">
+            <li>Outreach Coordinator, University of Michigan Graduate Society of Women Engineers</li>
+            <li>Mentor, NSF G-STEM Scholarship Program &amp; Physics Peer Mentoring Network</li>
+            <li>Co-President, SUNY Geneseo GrowSTEM (empowering minorities in STEM)</li>
+            <li>President &amp; Volunteer Event Coordinator, SUNY Geneseo Rotaract Club</li>
+            <li>Livingston CARES Hurricane Recovery Service Trip, Sulphur, LA</li>
+          </ul>
         </div>
-        <a href="https://github.com/kla-codes" target="_blank" rel="noopener noreferrer"
-           class="text-sm text-sage hover:underline">
-          View all on GitHub &rarr;
-        </a>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-        <!-- Project 1 -->
-        <article class="flex flex-col justify-between p-6 rounded-2xl bg-white border border-subtleBorder hover:border-sage/60 transition-colors">
-          <div>
-            <div class="flex items-center justify-between mb-3">
-              <h3 class="font-serif text-lg text-slateInk">project-alpha</h3>
-              <span class="text-xs px-2.5 py-0.5 rounded-full bg-sageSoft text-sageDark">Python</span>
-            </div>
-            <p class="text-sm text-slate-600 leading-relaxed">
-              Lightweight package for preprocessing, validating, and visualizing structured research datasets.
-            </p>
-          </div>
-          <a href="https://github.com/kla-codes" target="_blank" rel="noopener noreferrer"
-             class="inline-flex items-center text-xs font-medium text-sage hover:underline mt-5">
-            Repository &rarr;
-          </a>
-        </article>
-
-        <!-- Project 2 -->
-        <article class="flex flex-col justify-between p-6 rounded-2xl bg-white border border-subtleBorder hover:border-sage/60 transition-colors">
-          <div>
-            <div class="flex items-center justify-between mb-3">
-              <h3 class="font-serif text-lg text-slateInk">repro-template</h3>
-              <span class="text-xs px-2.5 py-0.5 rounded-full bg-sageSoft text-sageDark">R / Quarto</span>
-            </div>
-            <p class="text-sm text-slate-600 leading-relaxed">
-              Minimal reproducible manuscript and analysis template designed for collaborative academic projects.
-            </p>
-          </div>
-          <a href="https://github.com/kla-codes" target="_blank" rel="noopener noreferrer"
-             class="inline-flex items-center text-xs font-medium text-sage hover:underline mt-5">
-            Repository &rarr;
-          </a>
-        </article>
-
-        <!-- Project 3 -->
-        <article class="flex flex-col justify-between p-6 rounded-2xl bg-white border border-subtleBorder hover:border-sage/60 transition-colors">
-          <div>
-            <div class="flex items-center justify-between mb-3">
-              <h3 class="font-serif text-lg text-slateInk">sim-benchmarks</h3>
-              <span class="text-xs px-2.5 py-0.5 rounded-full bg-sageSoft text-sageDark">Julia</span>
-            </div>
-            <p class="text-sm text-slate-600 leading-relaxed">
-              Simulation suite comparing convergence and sensitivity across common estimation strategies.
-            </p>
-          </div>
-          <a href="https://github.com/kla-codes" target="_blank" rel="noopener noreferrer"
-             class="inline-flex items-center text-xs font-medium text-sage hover:underline mt-5">
-            Repository &rarr;
-          </a>
-        </article>
-      </div>
-    </section>
-
-    <!-- ================= 5. CONTACT & CV ================= -->
-    <section id="contact" class="py-16 sm:py-20">
-      <div class="rounded-2xl bg-sageSoft/60 border border-subtleBorder p-8 sm:p-10">
-        <h2 class="font-serif text-2xl sm:text-3xl font-medium text-slateInk mb-3">Contact</h2>
-        <p class="text-sm sm:text-base text-slate-600 max-w-xl leading-relaxed mb-6">
-          I welcome inquiries regarding research collaborations, academic correspondence, and professional opportunities.
+      <div class="card" style="margin-top:1.15rem;">
+        <div class="sub-heading">Technical Skills</div>
+        <p style="margin-bottom:0;">
+          <strong>Software &amp; Languages:</strong> Python, C for Arduino, LaTeX, MATLAB, LabVIEW, Fusion360, nTopology, PrusaSlicer<br />
+          <strong>Hardware &amp; Fieldwork:</strong> Hydrologic sensor deployment, machine shop fabrication, 3D printing (PLA/ABS/resin), natural building &amp; solar collector construction
         </p>
-
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 text-sm">
-          <div>
-            <p class="text-xs uppercase tracking-wider text-slate-500 mb-1">Email</p>
-            <a href="mailto:your-email@university.edu" class="text-sage hover:text-sageDark hover:underline font-medium">
-              your-email@university.edu
-            </a>
-          </div>
-          <div>
-            <p class="text-xs uppercase tracking-wider text-slate-500 mb-1">Affiliation</p>
-            <p class="text-slateInk">Department Name, University / Institution</p>
-          </div>
-          <div>
-            <p class="text-xs uppercase tracking-wider text-slate-500 mb-1">Curriculum Vitae</p>
-            <a href="assets/Kayla_Andersen_CV.pdf" target="_blank" rel="noopener noreferrer" class="text-sage hover:text-sageDark hover:underline font-medium">
-              Download CV (PDF)
-            </a>
-          </div>
-          <div>
-            <p class="text-xs uppercase tracking-wider text-slate-500 mb-1">Code</p>
-            <a href="https://github.com/kla-codes" target="_blank" rel="noopener noreferrer" class="text-sage hover:text-sageDark hover:underline font-medium">
-              github.com/kla-codes
-            </a>
-          </div>
-        </div>
       </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact">
+      <h2>Contact</h2>
+      <p>
+        I am always glad to connect regarding autonomous water systems, research collaborations, or STEM outreach.
+      </p>
+      <ul class="styled-list">
+        <li><strong>Email:</strong> <a href="mailto:kaylaand@umich.edu">kaylaand@umich.edu</a></li>
+        <li><strong>Department:</strong> Civil and Environmental Engineering, University of Michigan (Ann Arbor, MI)</li>
+        <li><strong>Lab:</strong> <a href="https://www.digitalwaterlab.org" target="_blank" rel="noopener">Digital Water Lab</a> · <a href="https://github.com/kLabUM" target="_blank" rel="noopener">github.com/kLabUM</a></li>
+      </ul>
     </section>
 
   </main>
 
-  <!-- ================= SUBTLE FOOTER ================= -->
-  <footer class="border-t border-subtleBorder py-10 mt-4">
-    <div class="max-w-4xl mx-auto px-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-400">
-      <p>&copy; <span id="year"></span> Kayla Andersen. Hosted on GitHub Pages.</p>
-      <p>Direct-link portfolio &middot; Search indexing disabled</p>
-    </div>
+  <footer>
+    © <span id="year"></span> Kayla L. Andersen · Built with HTML/CSS &amp; hosted on GitHub Pages
   </footer>
 
-  <!-- ================= VANILLA JS: ACTIVE NAV HIGHLIGHT & BIBTEX ================= -->
   <script>
     // Set current year automatically
     document.getElementById('year').textContent = new Date().getFullYear();
 
-    // Toggle collapsible BibTeX panels
+    // BibTeX toggle
     function toggleBibtex(id) {
-      const panel = document.getElementById(id);
-      if (panel) {
-        panel.classList.toggle('open');
-      }
+      const el = document.getElementById(id);
+      el.style.display = el.style.display === 'block' ? 'none' : 'block';
     }
 
-    // Copy BibTeX text using execCommand for broad browser/iframe compatibility
-    function copyBibtex(codeId, btn) {
-      const codeEl = document.getElementById(codeId);
-      if (!codeEl) return;
+    // Light / Dark mode toggle (respects system preference on first load)
+    const root = document.documentElement;
+    const toggleBtn = document.getElementById('themeToggle');
+    const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
 
-      const textArea = document.createElement('textarea');
-      textArea.value = codeEl.textContent;
-      textArea.style.position = 'fixed';
-      textArea.style.opacity = '0';
-      document.body.appendChild(textArea);
-      textArea.select();
-
-      try {
-        document.execCommand('copy');
-        const original = btn.textContent;
-        btn.textContent = 'Copied';
-        setTimeout(() => { btn.textContent = original; }, 1600);
-      } catch (err) {
-        btn.textContent = 'Error';
-      } finally {
-        document.body.removeChild(textArea);
-      }
+    function setTheme(theme) {
+      root.setAttribute('data-theme', theme);
+      toggleBtn.textContent = theme === 'dark' ? '☀️ Light' : '🌙 Dark';
     }
 
-    // Highlight active navigation tab as the user scrolls
-    (function initScrollSpy() {
-      const sections = document.querySelectorAll('main section[id]');
-      const navLinks = document.querySelectorAll('.nav-link');
+    setTheme(prefersDark ? 'dark' : 'light');
 
-      const observerOptions = {
-        root: null,
-        rootMargin: '-25% 0px -60% 0px',
-        threshold: 0
-      };
-      const observer = new IntersectionObserver((entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            const id = entry.target.getAttribute('id');
-            navLinks.forEach((link) => {
-              link.classList.toggle('active', link.getAttribute('data-section') === id);
-            });
-          }
-        });
-      }, observerOptions);
+    toggleBtn.addEventListener('click', () => {
+      const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      setTheme(next);
+    });
 
-      sections.forEach((sec) => observer.observe(sec));
-    })();
+    // Active tab highlight on scroll
+    const sections = document.querySelectorAll('section[id]');
+    const navLinks = document.querySelectorAll('nav a');
+
+    window.addEventListener('scroll', () => {
+      let current = '';
+      sections.forEach(sec => {
+        if (window.scrollY >= sec.offsetTop - 120) {
+          current = sec.getAttribute('id');
+        }
+      });
+      navLinks.forEach(link => {
+        link.classList.remove('active');
+        if (link.getAttribute('href') === '#' + current) {
+          link.classList.add('active');
+        }
+      });
+    });
   </script>
 </body>
 </html>
